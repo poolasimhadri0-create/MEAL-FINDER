@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meal Finder</title>
+
+    <!--  CSS Stylesheet > -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body>
+
+    <!-- ===== NAVBAR ===== -->
+    <header class="navbar">
+        <div class="nav-container">
+
+            <a href="#" class="logo" id="logo-home"> <i class="fa-solid fa-house-chimney"></i> MEAL FINDER</a>
+            <button class="menu-toggle" id="menu-btn" type="button" aria-label="Open menu" aria-controls="sidebar" aria-expanded="false">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!--  SIDEBAR MENU  --- -->
+    <div class="sidebar" id="sidebar">
+        <button class="close-sidebar" id="close-sidebar-btn" type="button" aria-label="Close menu">
+            <i class="fa-solid fa-circle-xmark"></i>
+        </button>
+        <ul id="sidebar-categories-list">
+            <!-- Categories added here by JavaScript -->
+        </ul>
+    </div>
+
+    <!-- Dark overlay behind sidebar -->
+    <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+    <!-- ===== HERO SECTION (Search Bar + Heading) ===== -->
+    <section class="hero">
+        <div class="hero-content">
+
+            <!-- Search Input (separate) -->
+            <div class="search-wrapper">
+                <input type="text" id="search-input" placeholder="Search recipes here ...">
+                <button id="search-btn" type="button" aria-label="Search recipes">
+                    <i class="fa-solid fa-magnifying-glass"></i>
+                </button>
+            </div>
+
+            <h1>What are your favorite cuisines?</h1>
+            <p>PERSONALIZE YOUR EXPERIENCE</p>
+
+        </div>
+    </section>
+
+    <!-- ===== MAIN CONTENT ===== -->
+    <main class="container">
+
+        <!-- Category Description Box (shown when a category is clicked) -->
+        <section id="category-description-section" class="category-info-box hidden">
+            <h2 id="current-category-title"></h2>
+            <p id="current-category-text"></p>
+        </section>
+
+        <!-- Meal Details Section (shown when a meal card is clicked) -->
+        <section id="meal-details-section" class="meal-details hidden">
+
+            <!-- Breadcrumb: Home > Meal Name -->
+            <div class="breadcrumb">
+                <i class="fa-solid fa-house-chimney"></i> 
+                <span id="breadcrumb-meal-name"></span>
+            </div>
+
+            <h2 class="section-title">MEAL DETAILS</h2>
+
+            <div class="details-card">
+
+                <!-- Top Grid: Image + Info -->
+                <div class="details-grid">
+
+                    <!-- Meal Image -->
+                    <div class="details-img-container">
+                        <img src="" id="detail-img" alt="Meal Image">
+                    </div>
+
+                    <!-- Meal Info -->
+                    <div class="details-info-container">
+                        <h2 id="detail-title"></h2>
+                        <p class="meta-item"><strong>CATEGORY:</strong> <span id="detail-category"></span></p>
+                        <p class="meta-item"><strong>Source:</strong> <a href="#" id="detail-source" target="_blank" rel="noopener noreferrer">View source</a></p>
+                        <p class="meta-item"><strong>Tags:</strong> <span id="detail-tags"></span></p>
+
+                        <!-- Ingredients List -->
+                        <div class="ingredients-box">
+                            <h3>Ingredients</h3>
+                            <ul id="ingredients-list" class="badge-grid"></ul>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Measurements -->
+                <div class="measurements-box">
+                    <h3>Measure:</h3>
+                    <ul id="measures-list" class="measure-grid"></ul>
+                </div>
+
+                <!-- Cooking Instructions -->
+                <div class="instructions-box">
+                    <h3>Instructions:</h3>
+                    <ol id="instructions-list" class="steps-list"></ol>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Meals Grid (shown after search or category click) -->
+        <section id="meals-section" class="hidden">
+            <h2 class="section-title">MEALS</h2>
+            <div class="grid" id="meals-grid"></div>
+        </section>
+
+        <!-- Categories Grid (always visible on page load) -->
+        <section id="categories-section">
+            <h2 class="section-title">CATEGORIES</h2>
+            <div class="grid" id="categories-grid"></div>
+        </section>
+
+    </main>
+
+    <!-- JavaScript File -->
+    <script type="module" src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@8.0.13/dist/ionicons/ionicons.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>
